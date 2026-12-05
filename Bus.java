@@ -1,9 +1,7 @@
 package routevision.bus;
-
 public class Bus {
     private int busId, capacity, availableSeats, routeId;
     private String busNumber, status;
-
     public Bus(int busId, String busNumber, int capacity, int availableSeats, String status, int routeId) {
         this.busId = busId; this.busNumber = busNumber; this.capacity = capacity;
         this.availableSeats = availableSeats; this.status = status; this.routeId = routeId;
