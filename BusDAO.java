@@ -1,9 +1,7 @@
 package routevision.bus;
-
 import routevision.common.DBConnection;
 import java.sql.*;
 import java.util.*;
-
 public class BusDAO {
     public void addBus(String number, int capacity, int seats, String status, int routeId) throws SQLException {
         String sql = "INSERT INTO buses(bus_number,capacity,available_seats,status,route_id) VALUES(?,?,?,?,?)";
