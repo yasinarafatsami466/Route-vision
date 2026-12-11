@@ -60,3 +60,5 @@ return rows;
     }
  public void deleteDriver(int id) {
         synchronized(AppData.class) {
+for(int i=0;i<AppData.drivers.size();i++) if(AppData.drivers.get(i).getDriverId()==id) {
+                String driverName=AppData.drivers.get(i).getName();
