@@ -23,3 +23,6 @@ validateBus(busId); ensureBusNotAssigned(busId,0);
   throw new IllegalArgumentException("Enter a valid driver email address.");
             if(password==null || password.length()<6) throw new IllegalArgumentException("Driver password must contain at least 6 characters.");
             for(User u:AppData.users) if(u.getEmail().equalsIgnoreCase(email.trim()))
+                throw new IllegalArgumentException("This email is already registered.");
+            Driver driver=new Driver(AppData.nextDriverId++,name,phone,license,busId,0.0);
+            AppData.drivers.add(driver);
