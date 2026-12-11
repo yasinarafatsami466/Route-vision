@@ -55,3 +55,6 @@ public List<String[]> getAllDrivers() {
         synchronized(AppData.class) {
  List<String[]> rows=new ArrayList<String[]>();
             for(Driver d:AppData.drivers) rows.add(new String[]{String.valueOf(d.getDriverId()),d.getName(),d.getPhone(),d.getLicenseNumber(),d.getBusId()<=0?"":String.valueOf(d.getBusId()),String.valueOf(d.getRating())});
+return rows;
+        }
+    }
