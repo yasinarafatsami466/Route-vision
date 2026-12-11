@@ -50,3 +50,6 @@ validateBus(busId); ensureBusNotAssigned(busId,0);
  AppData.persist();
         }
     }
+
+public List<String[]> getAllDrivers() {
+        synchronized(AppData.class) {
