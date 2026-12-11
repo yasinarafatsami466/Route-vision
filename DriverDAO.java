@@ -42,3 +42,6 @@ validateBus(busId); ensureBusNotAssigned(busId,0);
     }
  public void updateDriver(int id,String name,String phone,String license) {
         synchronized(AppData.class) {
+ Driver driver=find(id); if(driver==null) throw new IllegalArgumentException("Driver not found.");
+            String oldName=driver.getName();
+            driver.updateProfile(name,phone,license);
