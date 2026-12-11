@@ -25,3 +25,5 @@ public Driver(int driverId,String name,String phone,String licenseNumber,int bus
     public void assignBus(int newBusId) { if (newBusId < 0) throw new IllegalArgumentException("Bus ID cannot be negative."); this.busId = newBusId; }
 private void setRating(double value) { if (value < 0 || value > 5) throw new IllegalArgumentException("Rating must be between 0 and 5."); rating=value; }
     public String getName(){return name;}
+public String getPhone(){return phone;}
+    public String getLicenseNumber(){return licenseNumber;}
