@@ -24,3 +24,6 @@ public String getStatus() { return status; }
 setBusNumber(number); setCapacityAndSeats(cap, seats); setStatus(newStatus); setRouteId(newRouteId);
  }
     private void setBusNumber(String value) {
+  if (value == null || value.trim().isEmpty()) throw new IllegalArgumentException("Bus number is required.");
+        busNumber = value.trim();
+    }
