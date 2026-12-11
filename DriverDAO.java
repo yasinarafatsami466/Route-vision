@@ -45,3 +45,5 @@ validateBus(busId); ensureBusNotAssigned(busId,0);
  Driver driver=find(id); if(driver==null) throw new IllegalArgumentException("Driver not found.");
             String oldName=driver.getName();
             driver.updateProfile(name,phone,license);
+ for(User account:AppData.users) if("DRIVER".equals(account.getRole()) && account.getName().equalsIgnoreCase(oldName))
+                account.updateProfile(name,phone);
