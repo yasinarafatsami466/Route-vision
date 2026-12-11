@@ -12,3 +12,5 @@ public class DriverDAO {
     public void addDriver(String name,String phone,String license,int busId) {
  synchronized(AppData.class) {
             validateBus(busId); ensureBusNotAssigned(busId,0);
+AppData.drivers.add(new Driver(AppData.nextDriverId++,name,phone,license,busId,0.0));
+            AppData.persist();
