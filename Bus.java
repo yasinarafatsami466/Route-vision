@@ -10,3 +10,5 @@ private String busNumber;
 setBusNumber(busNumber);
         setCapacityAndSeats(capacity, availableSeats);
         setStatus(status);
+        setRouteId(routeId);
+        this.busId = busId;
