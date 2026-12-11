@@ -9,3 +9,6 @@ public class Driver extends TransportEntity {
 public Driver(int driverId,String name,String phone,String licenseNumber,int busId,double rating){
         super(driverId); this.driverId=driverId;
         updateProfile(name, phone, licenseNumber);
+
+ assignBus(busId);
+        setRating(rating); 
