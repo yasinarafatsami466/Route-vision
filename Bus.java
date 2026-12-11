@@ -18,3 +18,5 @@ setBusNumber(busNumber);
     public String getBusNumber() { return busNumber; }
 public int getCapacity() { return capacity; }
     public int getAvailableSeats() { return availableSeats; }
+public String getStatus() { return status; }
+    public int getRouteId() { return routeId; }
