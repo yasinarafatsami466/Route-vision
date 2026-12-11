@@ -13,3 +13,6 @@ public void update(String name, String start, String dest, String routeStops, St
         routeName=name.trim(); startPoint=start.trim(); destination=dest.trim();
         stops=routeStops==null ? "" : routeStops.trim(); scheduleTime=time==null ? "" : time.trim();
     }
+private boolean blank(String s) { return s==null || s.trim().isEmpty(); }
+    public int getRouteId(){return routeId;}
+    @Override public String getDisplaySummary() { return routeName + ": " + startPoint + " to " + destination; }
