@@ -14,3 +14,5 @@ setBusNumber(busNumber);
         this.busId = busId;
  }
     public int getBusId() { return busId; }
+@Override public String getDisplaySummary() { return busNumber + " - " + status; }
+    public String getBusNumber() { return busNumber; }
