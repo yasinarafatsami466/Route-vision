@@ -39,3 +39,6 @@ public List<String[]> getAllBuses() {
     public List<String[]> searchByRoute(String route) {
         String q=route==null?"":route.trim().toLowerCase();
         List<String[]> rows=new ArrayList<String[]>();
+        synchronized (AppData.class) {
+            for(Bus b:AppData.buses) for(Route r:AppData.routes)
+                if(b.getRouteId()==r.getRouteId() && r.getRouteName().toLowerCase().contains(q))
