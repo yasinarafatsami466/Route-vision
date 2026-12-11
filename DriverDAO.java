@@ -85,3 +85,5 @@ return null;
     private void validateBus(int id) {
  if(id<0) throw new IllegalArgumentException("Bus ID cannot be negative.");
         if(id>0) { boolean found=false; for(Bus b:AppData.buses) if(b.getBusId()==id) found=true;
+if(!found) throw new IllegalArgumentException("Bus not found."); }
+    }
