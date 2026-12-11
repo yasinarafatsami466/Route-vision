@@ -87,3 +87,6 @@ return null;
         if(id>0) { boolean found=false; for(Bus b:AppData.buses) if(b.getBusId()==id) found=true;
 if(!found) throw new IllegalArgumentException("Bus not found."); }
     }
+
+ private void ensureBusNotAssigned(int busId,int currentDriverId) {
+        if(busId==0) return;
