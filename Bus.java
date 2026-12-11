@@ -27,3 +27,6 @@ setBusNumber(number); setCapacityAndSeats(cap, seats); setStatus(newStatus); set
   if (value == null || value.trim().isEmpty()) throw new IllegalArgumentException("Bus number is required.");
         busNumber = value.trim();
     }
+     private void setCapacityAndSeats(int cap, int seats) {
+        if (cap <= 0 || seats < 0 || seats > cap) throw new IllegalArgumentException("Seats must be between 0 and capacity; capacity must be positive.");
+        capacity = cap; availableSeats = seats;
