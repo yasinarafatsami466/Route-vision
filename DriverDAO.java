@@ -75,3 +75,7 @@ if("DRIVER".equals(account.getRole()) && account.getName().equalsIgnoreCase(driv
              }
         }
     }
+
+
+  public Driver findByName(String name) {
+        synchronized(AppData.class) { for(Driver d:AppData.drivers) if(d.getName().equalsIgnoreCase(name)) return d; }
