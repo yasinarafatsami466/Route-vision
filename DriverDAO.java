@@ -34,3 +34,6 @@ validateBus(busId); ensureBusNotAssigned(busId,0);
     }
  public void assignDriver(int driverId,int busId) {
         synchronized(AppData.class) {
+ Driver driver=find(driverId); if(driver==null) throw new IllegalArgumentException("Driver not found.");
+            validateBus(busId); ensureBusNotAssigned(busId,driverId);
+            driver.assignBus(busId);
