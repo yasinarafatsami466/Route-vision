@@ -35,5 +35,7 @@ public List<String[]> getAllBuses() {
                 return;
                  }
         }
-    }
+             }
     public List<String[]> searchByRoute(String route) {
+        String q=route==null?"":route.trim().toLowerCase();
+        List<String[]> rows=new ArrayList<String[]>();
