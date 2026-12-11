@@ -16,3 +16,5 @@ setBusNumber(busNumber);
     public int getBusId() { return busId; }
 @Override public String getDisplaySummary() { return busNumber + " - " + status; }
     public String getBusNumber() { return busNumber; }
+public int getCapacity() { return capacity; }
+    public int getAvailableSeats() { return availableSeats; }
