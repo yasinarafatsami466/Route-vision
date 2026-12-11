@@ -21,3 +21,6 @@ public class BusDAO {
     }
 public List<String[]> getAllBuses() {
         synchronized (AppData.class) {
+            List<String[]> rows=new ArrayList<String[]>();
+            for(Bus b:AppData.buses) rows.add(new String[]{String.valueOf(b.getBusId()),b.getBusNumber(),String.valueOf(b.getCapacity()),String.valueOf(b.getAvailableSeats()),b.getStatus(),b.getRouteId()<=0?"":String.valueOf(b.getRouteId())});
+            return rows;
