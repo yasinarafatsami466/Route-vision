@@ -8,3 +8,7 @@ public class BusDAO {
                 synchronized (AppData.class) {
             validateRoute(routeId);
             AppData.buses.add(new Bus(AppData.nextBusId++, number, capacity, seats, status, routeId));
+                     AppData.persist();
+        }
+    }
+    public void updateBus(int id, String number, int capacity, int seats, String status, int routeId) {
