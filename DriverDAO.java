@@ -47,3 +47,6 @@ validateBus(busId); ensureBusNotAssigned(busId,0);
             driver.updateProfile(name,phone,license);
  for(User account:AppData.users) if("DRIVER".equals(account.getRole()) && account.getName().equalsIgnoreCase(oldName))
                 account.updateProfile(name,phone);
+ AppData.persist();
+        }
+    }
