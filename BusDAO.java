@@ -46,3 +46,11 @@ public List<String[]> getAllBuses() {
                     rows.add(new String[]{b.getBusNumber(),String.valueOf(b.getAvailableSeats()),b.getStatus(),r.getRouteName()});
         }
         return rows;
+ }
+    private Bus find(int id) { for(Bus b:AppData.buses) if(b.getBusId()==id) return b; return null; }
+    private void validateRoute(int routeId) {
+        if(routeId<0) throw new IllegalArgumentException("Route ID cannot be negative.");
+        if(routeId>0) { boolean found=false; for(Route r:AppData.routes) if(r.getRouteId()==routeId) found=true;
+            if(!found) throw new IllegalArgumentException("Selected route does not exist."); }
+    }
+}
