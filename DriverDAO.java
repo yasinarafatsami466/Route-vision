@@ -83,3 +83,5 @@ return null;
     }
  private Driver find(int id) { for(Driver d:AppData.drivers) if(d.getDriverId()==id) return d; return null; }
     private void validateBus(int id) {
+ if(id<0) throw new IllegalArgumentException("Bus ID cannot be negative.");
+        if(id>0) { boolean found=false; for(Bus b:AppData.buses) if(b.getBusId()==id) found=true;
