@@ -6,7 +6,6 @@ import java.util.Date;
 import java.util.regex.Pattern;
 import routevision.security.PasswordUtil;
 
-/** Authentication, registration and feedback operations for the local file-backed store. */
 public class UserDAO {
     private static final Pattern EMAIL = Pattern.compile("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
     public User login(String email,String password) {
@@ -43,7 +42,7 @@ public class UserDAO {
             AppData.persist();
         }
     }
-    /** Backward-compatible overload for existing callers. */
+   
     public void giveFeedback(int userId,String message) { giveFeedback(userId,message,5); }
     private boolean blank(String s) { return s==null||s.trim().isEmpty(); }
 }
