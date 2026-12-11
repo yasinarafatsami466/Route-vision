@@ -14,3 +14,5 @@ public class BusDAO {
     public void updateBus(int id, String number, int capacity, int seats, String status, int routeId) {
         synchronized (AppData.class) {
             validateRoute(routeId);
+             Bus bus=find(id); if(bus==null) throw new IllegalArgumentException("Bus not found.");
+            bus.update(number,capacity,seats,status,routeId);
