@@ -23,3 +23,22 @@ public class UserDAO {
             throw new IllegalArgumentException("Please fill in all fields.");
         if(!EMAIL.matcher(email.trim()).matches()) throw new IllegalArgumentException("Enter a valid email address.");
         if(password.length()<6) throw new IllegalArgumentException("Password must contain at least 6 characters.");
+     synchronized(AppData.class) {
+            for(User user:AppData.users) if(user.getEmail().equalsIgnoreCase(email.trim()))
+                throw new IllegalArgumentException("This email is already registered.");
+            User user=new User(AppData.nextUserId++,name.trim(),phone.trim(),email.trim(),"USER");
+            AppData.users.add(user); AppData.passwords.put(email.trim().toLowerCase(),PasswordUtil.hash(password));
+            AppData.persist();
+        }
+         }
+    public void giveFeedback(int userId,String message,int rating) {
+        if(blank(message)) throw new IllegalArgumentException("Feedback message cannot be empty.");
+        if(rating<1||rating>5) throw new IllegalArgumentException("Rating must be between 1 and 5.");
+        synchronized(AppData.class) {
+            String name="Unknown User";
+            for(User user:AppData.users) if(user.getUserId()==userId) name=user.getName();
+            String date=new SimpleDateFormat("yyyy-MM-dd HH:mm").format(new Date());
+            AppData.feedback.add(new String[]{String.valueOf(AppData.nextFeedbackId++),name,message.trim(),String.valueOf(rating),date});
+            AppData.persist();
+        }
+    }
