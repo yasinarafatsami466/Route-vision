@@ -30,3 +30,5 @@ setBusNumber(number); setCapacityAndSeats(cap, seats); setStatus(newStatus); set
      private void setCapacityAndSeats(int cap, int seats) {
         if (cap <= 0 || seats < 0 || seats > cap) throw new IllegalArgumentException("Seats must be between 0 and capacity; capacity must be positive.");
         capacity = cap; availableSeats = seats;
+ }
+    private void setStatus(String value) {
