@@ -72,3 +72,6 @@ if("DRIVER".equals(account.getRole()) && account.getName().equalsIgnoreCase(driv
                 }
  AppData.persist();
                 return;
+             }
+        }
+    }
