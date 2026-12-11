@@ -29,3 +29,5 @@ public String getPhone(){return phone;}
     public String getLicenseNumber(){return licenseNumber;}
 public int getBusId(){return busId;}
     public double getRating(){return rating;}
+
+}
