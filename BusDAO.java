@@ -16,3 +16,6 @@ public class BusDAO {
             validateRoute(routeId);
              Bus bus=find(id); if(bus==null) throw new IllegalArgumentException("Bus not found.");
             bus.update(number,capacity,seats,status,routeId);
+            AppData.persist();
+        }
+    }
