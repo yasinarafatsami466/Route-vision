@@ -10,3 +10,5 @@ import java.util.List;
 
 public class DriverDAO {
     public void addDriver(String name,String phone,String license,int busId) {
+ synchronized(AppData.class) {
+            validateBus(busId); ensureBusNotAssigned(busId,0);
