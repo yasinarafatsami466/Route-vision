@@ -1,19 +1,69 @@
+
 package routevision.route;
-public class Route {
-    private int routeId;
-    private String routeName,startPoint,destination,stops,scheduleTime;
-    public Route(int routeId,String routeName,String startPoint,String destination,String stops,String scheduleTime) {
-        this.routeId=routeId; 
-        this.routeName=routeName; 
-        this.startPoint=startPoint;
-        this.destination=destination; 
-        this.stops=stops;
-        this.scheduleTime=scheduleTime;
+
+import routevision.common.TransportEntity;
+
+public class Route extends TransportEntity {
+
+    private final int routeId;
+    private String routeName, startPoint, destination, stops, scheduleTime;
+
+    public Route(int routeId, String routeName, String startPoint,
+                 String destination, String stops, String scheduleTime) {
+
+        super(routeId);
+        this.routeId = routeId;
+
+        update(routeName, startPoint, destination, stops, scheduleTime);
     }
-    public int getRouteId(){return routeId;}
-    public String getRouteName(){return routeName;}
-    public String getStartPoint(){return startPoint;}
-    public String getDestination(){return destination;}
-    public String getStops(){return stops;}
-    public String getScheduleTime(){return scheduleTime;}
+
+    public void update(String name, String start, String dest,
+                       String routeStops, String time) {
+
+        if (blank(name) || blank(start) || blank(dest)) {
+            throw new IllegalArgumentException(
+                "Route name, start and destination are required."
+            );
+        }
+
+        routeName = name.trim();
+        startPoint = start.trim();
+        destination = dest.trim();
+        stops = routeStops == null ? "" : routeStops.trim();
+        scheduleTime = time == null ? "" : time.trim();
+    }
+
+    private boolean blank(String s) {
+        return s == null || s.trim().isEmpty();
+    }
+
+    public int getRouteId() {
+        return routeId;
+    }
+
+    @Override
+    public String getDisplaySummary() {
+        return routeName + ": " + startPoint + " to " + destination;
+    }
+
+    public String getRouteName() {
+        return routeName;
+    }
+
+    public String getStartPoint() {
+        return startPoint;
+    }
+
+    public String getDestination() {
+        return destination;
+    }
+
+    public String getStops() {
+        return stops;
+    }
+
+    public String getScheduleTime() {
+        return scheduleTime;
+    }
 }
+
