@@ -37,3 +37,6 @@ validateBus(busId); ensureBusNotAssigned(busId,0);
  Driver driver=find(driverId); if(driver==null) throw new IllegalArgumentException("Driver not found.");
             validateBus(busId); ensureBusNotAssigned(busId,driverId);
             driver.assignBus(busId);
+ AppData.persist();
+        }
+    }
