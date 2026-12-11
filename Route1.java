@@ -19,3 +19,11 @@ public List<String[]> getAllRoutes() {
             return rows;
         }
     }
+ public void deleteRoute(int id) {
+        synchronized(AppData.class) {
+            for(routevision.bus.Bus b:AppData.buses) if(b.getRouteId()==id) throw new IllegalArgumentException("Cannot delete a route assigned to a bus.");
+            for(int i=0;i<AppData.routes.size();i++) if(AppData.routes.get(i).getRouteId()==id){AppData.routes.remove(i); AppData.persist(); return;}
+        }
+    }
+    private Route find(int id) { for(Route r:AppData.routes) if(r.getRouteId()==id) return r; return null; }
+}
