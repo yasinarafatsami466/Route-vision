@@ -67,3 +67,6 @@ for(int i=0;i<AppData.drivers.size();i++) if(AppData.drivers.get(i).getDriverId(
                     User account=AppData.users.get(u);
 if("DRIVER".equals(account.getRole()) && account.getName().equalsIgnoreCase(driverName)) {
                         AppData.passwords.remove(account.getEmail().toLowerCase());
+ AppData.users.remove(u);
+                    }
+                }
