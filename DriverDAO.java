@@ -26,3 +26,5 @@ validateBus(busId); ensureBusNotAssigned(busId,0);
                 throw new IllegalArgumentException("This email is already registered.");
             Driver driver=new Driver(AppData.nextDriverId++,name,phone,license,busId,0.0);
             AppData.drivers.add(driver);
+ User account=new User(AppData.nextUserId++,name.trim(),phone.trim(),email.trim(),"DRIVER");
+            AppData.users.add(account);
