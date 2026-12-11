@@ -32,3 +32,6 @@ setBusNumber(number); setCapacityAndSeats(cap, seats); setStatus(newStatus); set
         capacity = cap; availableSeats = seats;
  }
     private void setStatus(String value) {
+   if (value == null || value.trim().isEmpty()) throw new IllegalArgumentException("Bus status is required.");
+        status = value.trim();
+    }
