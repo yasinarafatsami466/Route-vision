@@ -27,3 +27,5 @@ private void setRating(double value) { if (value < 0 || value > 5) throw new Ill
     public String getName(){return name;}
 public String getPhone(){return phone;}
     public String getLicenseNumber(){return licenseNumber;}
+public int getBusId(){return busId;}
+    public double getRating(){return rating;}
