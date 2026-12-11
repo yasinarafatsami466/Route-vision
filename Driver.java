@@ -12,3 +12,7 @@ public Driver(int driverId,String name,String phone,String licenseNumber,int bus
 
  assignBus(busId);
         setRating(rating); 
+
+ }
+    public void updateProfile(String n, String p, String license) {
+        if (blank(n) || blank(p) || blank(license)) throw new IllegalArgumentException("Driver name, phone and license are required.");
