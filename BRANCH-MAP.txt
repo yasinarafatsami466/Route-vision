@@ -1,0 +1,15 @@
+BRANCH FILE OWNERSHIP / COPY MAP
+
+sami-user branch: src/main/java/routevision/user/User.java and UserDAO.java
+bus branch:       src/main/java/routevision/bus/Bus.java and BusDAO.java
+route branch:     src/main/java/routevision/route/Route.java and RouteDAO.java
+driver branch:    src/main/java/routevision/driver/Driver.java and DriverDAO.java
+admin branch:     src/main/java/routevision/admin/Admin.java and AdminService.java
+
+Team leader owns shared integration:
+src/main/java/routevision/common/DBConnection.java
+src/main/java/routevision/ui/*
+database/route_vision.sql
+pom.xml and README.md
+
+The branch folders in this starter ZIP are already arranged by ownership. To split work across Git branches, each member should commit only their assigned package files to their own branch. Merge PRs into main one at a time, then test the integrated application.
