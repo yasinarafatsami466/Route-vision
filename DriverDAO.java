@@ -16,3 +16,5 @@ AppData.drivers.add(new Driver(AppData.nextDriverId++,name,phone,license,busId,0
             AppData.persist();
     } 
        }    
+public void addDriver(String name,String phone,String license,int busId,String email,String password) {
+        synchronized(AppData.class) {
