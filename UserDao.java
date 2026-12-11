@@ -17,3 +17,9 @@ public class UserDAO {
                 return user;
         }
         return null;
+}
+    public void register(String name,String phone,String email,String password) {
+        if(blank(name)||blank(phone)||blank(email)||password==null||password.trim().isEmpty())
+            throw new IllegalArgumentException("Please fill in all fields.");
+        if(!EMAIL.matcher(email.trim()).matches()) throw new IllegalArgumentException("Enter a valid email address.");
+        if(password.length()<6) throw new IllegalArgumentException("Password must contain at least 6 characters.");
