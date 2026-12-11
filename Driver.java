@@ -21,3 +21,5 @@ public Driver(int driverId,String name,String phone,String licenseNumber,int bus
 
  private boolean blank(String s) { return s == null || s.trim().isEmpty(); }
     public int getDriverId(){return driverId;}
+ @Override public String getDisplaySummary() { return name + " (Bus ID: " + busId + ")"; }
+    public void assignBus(int newBusId) { if (newBusId < 0) throw new IllegalArgumentException("Bus ID cannot be negative."); this.busId = newBusId; }
