@@ -7,3 +7,6 @@ import routevision.security.PasswordUtil;
 import java.util.regex.Pattern;
 import java.util.ArrayList;
 import java.util.List;
+
+public class DriverDAO {
+    public void addDriver(String name,String phone,String license,int busId) {
