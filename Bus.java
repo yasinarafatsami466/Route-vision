@@ -12,3 +12,5 @@ setBusNumber(busNumber);
         setStatus(status);
         setRouteId(routeId);
         this.busId = busId;
+ }
+    public int getBusId() { return busId; }
