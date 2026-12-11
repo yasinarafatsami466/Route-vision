@@ -14,3 +14,5 @@ public class DriverDAO {
             validateBus(busId); ensureBusNotAssigned(busId,0);
 AppData.drivers.add(new Driver(AppData.nextDriverId++,name,phone,license,busId,0.0));
             AppData.persist();
+    } 
+       }    
