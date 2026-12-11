@@ -7,3 +7,6 @@ private String busNumber;
     private String status;
     public Bus(int busId, String busNumber, int capacity, int availableSeats, String status, int routeId) {
         super(busId);
+setBusNumber(busNumber);
+        setCapacityAndSeats(capacity, availableSeats);
+        setStatus(status);
