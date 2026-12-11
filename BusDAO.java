@@ -29,3 +29,7 @@ public List<String[]> getAllBuses() {
     public void deleteBus(int id) {
         synchronized (AppData.class) {
             for (int i=0;i<AppData.buses.size();i++) if(AppData.buses.get(i).getBusId()==id) {
+                AppData.buses.remove(i);
+                for (routevision.driver.Driver d:AppData.drivers) if(d.getBusId()==id) d.assignBus(0);
+                AppData.persist();
+                return;
