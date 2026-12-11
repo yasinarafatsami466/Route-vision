@@ -90,3 +90,5 @@ if(!found) throw new IllegalArgumentException("Bus not found."); }
 
  private void ensureBusNotAssigned(int busId,int currentDriverId) {
         if(busId==0) return;
+ for(Driver d:AppData.drivers) if(d.getBusId()==busId && d.getDriverId()!=currentDriverId)
+            throw new IllegalArgumentException("This bus is already assigned to another driver. Reassign it first.");
