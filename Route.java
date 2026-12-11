@@ -18,3 +18,9 @@ public void update(String name, String start, String dest, String routeStops, St
 private boolean blank(String s) { return s==null || s.trim().isEmpty(); }
     public int getRouteId(){return routeId;}
  @Override public String getDisplaySummary() { return routeName + ": " + startPoint + " to " + destination; }
+public String getRouteName(){return routeName;}
+    public String getStartPoint(){return startPoint;}
+    public String getDestination(){return destination;}
+    public String getStops(){return stops;}
+    public String getScheduleTime(){return scheduleTime;}
+}
