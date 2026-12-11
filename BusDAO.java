@@ -1,39 +1,55 @@
 package routevision.bus;
-import routevision.common.DBConnection;
-import java.sql.*;
-import java.util.*;
+import routevision.common.AppData;
+import routevision.route.Route;
+import java.util.ArrayList;
+import java.util.List;
 public class BusDAO {
-    public void addBus(String number, int capacity, int seats, String status, int routeId) throws SQLException {
-        String sql = "INSERT INTO buses(bus_number,capacity,available_seats,status,route_id) VALUES(?,?,?,?,?)";
-        try (Connection c = DBConnection.getConnection(); PreparedStatement p = c.prepareStatement(sql)) {
-            p.setString(1, number); p.setInt(2, capacity); p.setInt(3, seats); p.setString(4, status);
-            if (routeId <= 0) p.setNull(5, Types.INTEGER); else p.setInt(5, routeId);
-            p.executeUpdate();
+    public void addBus(String number, int capacity, int seats, String status, int routeId) {
+        synchronized (AppData.class) {
+            validateRoute(routeId);
+            AppData.buses.add(new Bus(AppData.nextBusId++, number, capacity, seats, status, routeId));
+            AppData.persist();
         }
     }
-    public List<String[]> getAllBuses() throws SQLException {
-        List<String[]> rows = new ArrayList<String[]>();
-        String sql = "SELECT bus_id,bus_number,capacity,available_seats,status,COALESCE(route_id,'') FROM buses ORDER BY bus_id";
-        try (Connection c = DBConnection.getConnection(); PreparedStatement p = c.prepareStatement(sql);
-             ResultSet r = p.executeQuery()) {
-            while (r.next()) rows.add(new String[]{r.getString(1),r.getString(2),r.getString(3),r.getString(4),r.getString(5),r.getString(6)});
-        }
-        return rows;
-    }
-    public void deleteBus(int id) throws SQLException {
-        try (Connection c = DBConnection.getConnection(); PreparedStatement p = c.prepareStatement("DELETE FROM buses WHERE bus_id=?")) {
-            p.setInt(1,id); p.executeUpdate();
+    public void updateBus(int id, String number, int capacity, int seats, String status, int routeId) {
+        synchronized (AppData.class) {
+            validateRoute(routeId);
+            Bus bus=find(id); if(bus==null) throw new IllegalArgumentException("Bus not found.");
+            bus.update(number,capacity,seats,status,routeId);
+            AppData.persist();
         }
     }
-    public List<String[]> searchByRoute(String route) throws SQLException {
-        List<String[]> rows = new ArrayList<String[]>();
-        String sql = "SELECT b.bus_number,b.available_seats,b.status,r.route_name FROM buses b LEFT JOIN routes r ON b.route_id=r.route_id WHERE r.route_name LIKE ?";
-        try (Connection c = DBConnection.getConnection(); PreparedStatement p = c.prepareStatement(sql)) {
-            p.setString(1, "%" + route + "%");
-            try (ResultSet rs = p.executeQuery()) {
-                while (rs.next()) rows.add(new String[]{rs.getString(1),rs.getString(2),rs.getString(3),rs.getString(4)});
+    public List<String[]> getAllBuses() {
+        synchronized (AppData.class) {
+            List<String[]> rows=new ArrayList<String[]>();
+            for(Bus b:AppData.buses) rows.add(new String[]{String.valueOf(b.getBusId()),b.getBusNumber(),String.valueOf(b.getCapacity()),String.valueOf(b.getAvailableSeats()),b.getStatus(),b.getRouteId()<=0?"":String.valueOf(b.getRouteId())});
+            return rows;
+        }
+    }
+    public void deleteBus(int id) {
+        synchronized (AppData.class) {
+            for (int i=0;i<AppData.buses.size();i++) if(AppData.buses.get(i).getBusId()==id) {
+                AppData.buses.remove(i);
+                for (routevision.driver.Driver d:AppData.drivers) if(d.getBusId()==id) d.assignBus(0);
+                AppData.persist();
+                return;
             }
         }
+    }
+    public List<String[]> searchByRoute(String route) {
+        String q=route==null?"":route.trim().toLowerCase();
+        List<String[]> rows=new ArrayList<String[]>();
+        synchronized (AppData.class) {
+            for(Bus b:AppData.buses) for(Route r:AppData.routes)
+                if(b.getRouteId()==r.getRouteId() && r.getRouteName().toLowerCase().contains(q))
+                    rows.add(new String[]{b.getBusNumber(),String.valueOf(b.getAvailableSeats()),b.getStatus(),r.getRouteName()});
+        }
         return rows;
+    }
+    private Bus find(int id) { for(Bus b:AppData.buses) if(b.getBusId()==id) return b; return null; }
+    private void validateRoute(int routeId) {
+        if(routeId<0) throw new IllegalArgumentException("Route ID cannot be negative.");
+        if(routeId>0) { boolean found=false; for(Route r:AppData.routes) if(r.getRouteId()==routeId) found=true;
+            if(!found) throw new IllegalArgumentException("Selected route does not exist."); }
     }
 }
