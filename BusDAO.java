@@ -24,3 +24,8 @@ public List<String[]> getAllBuses() {
             List<String[]> rows=new ArrayList<String[]>();
             for(Bus b:AppData.buses) rows.add(new String[]{String.valueOf(b.getBusId()),b.getBusNumber(),String.valueOf(b.getCapacity()),String.valueOf(b.getAvailableSeats()),b.getStatus(),b.getRouteId()<=0?"":String.valueOf(b.getRouteId())});
             return rows;
+             }
+    }
+    public void deleteBus(int id) {
+        synchronized (AppData.class) {
+            for (int i=0;i<AppData.buses.size();i++) if(AppData.buses.get(i).getBusId()==id) {
