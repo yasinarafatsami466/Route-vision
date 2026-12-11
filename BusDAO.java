@@ -40,5 +40,9 @@ public List<String[]> getAllBuses() {
         String q=route==null?"":route.trim().toLowerCase();
         List<String[]> rows=new ArrayList<String[]>();
         synchronized (AppData.class) {
+            
             for(Bus b:AppData.buses) for(Route r:AppData.routes)
                 if(b.getRouteId()==r.getRouteId() && r.getRouteName().toLowerCase().contains(q))
+                    rows.add(new String[]{b.getBusNumber(),String.valueOf(b.getAvailableSeats()),b.getStatus(),r.getRouteName()});
+        }
+        return rows;
