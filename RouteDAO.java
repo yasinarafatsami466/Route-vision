@@ -12,7 +12,7 @@ public class RouteDAO {
             route.update(name,start,destination,stops,time); AppData.persist();
         }
     }
- public List<String[]> getAllRoutes() {
+  public List<String[]> getAllRoutes() {
         synchronized(AppData.class) {
             List<String[]> rows=new ArrayList<String[]>();
             for(Route r:AppData.routes) rows.add(new String[]{String.valueOf(r.getRouteId()),r.getRouteName(),r.getStartPoint(),r.getDestination(),r.getStops(),r.getScheduleTime()});
