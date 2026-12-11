@@ -5,3 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 public class BusDAO {
     public void addBus(String number, int capacity, int seats, String status, int routeId) {
+                synchronized (AppData.class) {
+            validateRoute(routeId);
+            AppData.buses.add(new Bus(AppData.nextBusId++, number, capacity, seats, status, routeId));
