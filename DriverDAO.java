@@ -81,3 +81,5 @@ if("DRIVER".equals(account.getRole()) && account.getName().equalsIgnoreCase(driv
         synchronized(AppData.class) { for(Driver d:AppData.drivers) if(d.getName().equalsIgnoreCase(name)) return d; }
 return null;
     }
+ private Driver find(int id) { for(Driver d:AppData.drivers) if(d.getDriverId()==id) return d; return null; }
+    private void validateBus(int id) {
