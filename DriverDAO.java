@@ -18,3 +18,5 @@ AppData.drivers.add(new Driver(AppData.nextDriverId++,name,phone,license,busId,0
        }    
 public void addDriver(String name,String phone,String license,int busId,String email,String password) {
         synchronized(AppData.class) {
+validateBus(busId); ensureBusNotAssigned(busId,0);
+            if(email==null || !Pattern.compile("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$").matcher(email.trim()).matches())
