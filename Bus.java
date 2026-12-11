@@ -35,3 +35,8 @@ setBusNumber(number); setCapacityAndSeats(cap, seats); setStatus(newStatus); set
    if (value == null || value.trim().isEmpty()) throw new IllegalArgumentException("Bus status is required.");
         status = value.trim();
     }
+ private void setRouteId(int value) {
+        if (value < 0) throw new IllegalArgumentException("Route ID cannot be negative.");
+        routeId = value;
+    }
+}
