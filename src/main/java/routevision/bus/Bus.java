@@ -15,12 +15,11 @@ public class Bus extends TransportEntity {
 
         super(busId);
 
+        this.busId = busId;
         setBusNumber(busNumber);
         setCapacityAndSeats(capacity, availableSeats);
         setStatus(status);
         setRouteId(routeId);
-
-        this.busId = busId;
     }
 
     public int getBusId() {
