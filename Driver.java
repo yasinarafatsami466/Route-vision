@@ -18,3 +18,6 @@ public Driver(int driverId,String name,String phone,String licenseNumber,int bus
         if (blank(n) || blank(p) || blank(license)) throw new IllegalArgumentException("Driver name, phone and license are required.");
  name=n.trim(); phone=p.trim(); licenseNumber=license.trim();
     }
+
+ private boolean blank(String s) { return s == null || s.trim().isEmpty(); }
+    public int getDriverId(){return driverId;}
