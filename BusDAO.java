@@ -12,3 +12,5 @@ public class BusDAO {
         }
     }
     public void updateBus(int id, String number, int capacity, int seats, String status, int routeId) {
+        synchronized (AppData.class) {
+            validateRoute(routeId);
