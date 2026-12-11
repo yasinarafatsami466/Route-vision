@@ -58,3 +58,5 @@ public List<String[]> getAllDrivers() {
 return rows;
         }
     }
+ public void deleteDriver(int id) {
+        synchronized(AppData.class) {
