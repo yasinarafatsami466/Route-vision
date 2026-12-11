@@ -70,3 +70,5 @@ if("DRIVER".equals(account.getRole()) && account.getName().equalsIgnoreCase(driv
  AppData.users.remove(u);
                     }
                 }
+ AppData.persist();
+                return;
