@@ -33,3 +33,7 @@ public List<String[]> getAllBuses() {
                 for (routevision.driver.Driver d:AppData.drivers) if(d.getBusId()==id) d.assignBus(0);
                 AppData.persist();
                 return;
+                 }
+        }
+    }
+    public List<String[]> searchByRoute(String route) {
