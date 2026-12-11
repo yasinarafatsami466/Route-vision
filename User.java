@@ -1,67 +1,29 @@
-public class User {
+package routevision.user;
 
+public class User implements java.io.Serializable {
+    private static final long serialVersionUID = 1L;
     private int userId;
     private String name;
     private String phone;
     private String email;
+    private String role;
 
-    public User(int userId, String name, String phone, String email) {
+    public User(int userId, String name, String phone, String email, String role) {
         this.userId = userId;
         this.name = name;
         this.phone = phone;
         this.email = email;
+        this.role = role;
     }
-
-    public int getUserId() {
-        return userId;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public String getPhone() {
-        return phone;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void searchBus(String route) {
-        System.out.println(name + " is searching for buses on " + route);
-    }
-
-    public void checkBusSchedule(String route) {
-        System.out.println("Checking bus schedule for " + route);
-    }
-
-    public void giveFeedback(String feedback) {
-        System.out.println(name + " gave feedback: " + feedback);
-    }
-
-    public void viewBusLocation(String busNumber) {
-        System.out.println("Checking current location of bus " + busNumber);
-    }
-
-    public void checkBusAvailability(String busNumber) {
-        System.out.println("Checking availability of bus " + busNumber);
-    }
-
-    public void checkEstimatedArrival(String busNumber) {
-        System.out.println("Checking estimated arrival time for bus " + busNumber);
-    }
-    public void reportIssue(String busNumber, String issue) {
-    System.out.println("Issue reported for bus " + busNumber + ": " + issue);
-}
-public void searchBusStop(String stopName) {
-    System.out.println(name + " is searching for bus stop: " + stopName);
-}
-
-    public void displayUserInfo() {
-        System.out.println("User ID: " + userId);
-        System.out.println("Name: " + name);
-        System.out.println("Phone: " + phone);
-        System.out.println("Email: " + email);
+    public int getUserId() { return userId; }
+    public String getName() { return name; }
+    public String getPhone() { return phone; }
+    public String getEmail() { return email; }
+    public String getRole() { return role; }
+    public void updateProfile(String newName, String newPhone) {
+        if (newName == null || newName.trim().isEmpty() || newPhone == null || newPhone.trim().isEmpty())
+            throw new IllegalArgumentException("Name and phone are required.");
+        this.name = newName.trim();
+        this.phone = newPhone.trim();
     }
 }
