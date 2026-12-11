@@ -20,3 +20,6 @@ public void addDriver(String name,String phone,String license,int busId,String e
         synchronized(AppData.class) {
 validateBus(busId); ensureBusNotAssigned(busId,0);
             if(email==null || !Pattern.compile("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$").matcher(email.trim()).matches())
+  throw new IllegalArgumentException("Enter a valid driver email address.");
+            if(password==null || password.length()<6) throw new IllegalArgumentException("Driver password must contain at least 6 characters.");
+            for(User u:AppData.users) if(u.getEmail().equalsIgnoreCase(email.trim()))
