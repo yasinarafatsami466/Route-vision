@@ -21,3 +21,4 @@ public int getCapacity() { return capacity; }
 public String getStatus() { return status; }
     public int getRouteId() { return routeId; }
  public void update(String number, int cap, int seats, String newStatus, int newRouteId) {
+setBusNumber(number); setCapacityAndSeats(cap, seats); setStatus(newStatus); setRouteId(newRouteId);
