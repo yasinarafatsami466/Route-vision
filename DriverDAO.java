@@ -28,3 +28,7 @@ validateBus(busId); ensureBusNotAssigned(busId,0);
             AppData.drivers.add(driver);
  User account=new User(AppData.nextUserId++,name.trim(),phone.trim(),email.trim(),"DRIVER");
             AppData.users.add(account);
+ AppData.passwords.put(email.trim().toLowerCase(),PasswordUtil.hash(password));
+            AppData.persist();
+        }
+    }
