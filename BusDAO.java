@@ -19,3 +19,5 @@ public class BusDAO {
             AppData.persist();
         }
     }
+public List<String[]> getAllBuses() {
+        synchronized (AppData.class) {
