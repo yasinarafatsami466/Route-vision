@@ -8,3 +8,8 @@ public class Route extends TransportEntity {
         this.routeId=routeId;
         update(routeName,startPoint,destination,stops,scheduleTime);
     }
+public void update(String name, String start, String dest, String routeStops, String time) {
+        if (blank(name) || blank(start) || blank(dest)) throw new IllegalArgumentException("Route name, start and destination are required.");
+        routeName=name.trim(); startPoint=start.trim(); destination=dest.trim();
+        stops=routeStops==null ? "" : routeStops.trim(); scheduleTime=time==null ? "" : time.trim();
+    }
