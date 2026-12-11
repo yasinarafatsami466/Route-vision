@@ -5,3 +5,5 @@ public class Bus extends TransportEntity {
 private String busNumber;
     private int capacity, availableSeats, routeId;
     private String status;
+    public Bus(int busId, String busNumber, int capacity, int availableSeats, String status, int routeId) {
+        super(busId);
