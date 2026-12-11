@@ -32,3 +32,5 @@ validateBus(busId); ensureBusNotAssigned(busId,0);
             AppData.persist();
         }
     }
+ public void assignDriver(int driverId,int busId) {
+        synchronized(AppData.class) {
